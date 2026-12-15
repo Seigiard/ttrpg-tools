@@ -1,10 +1,10 @@
 import type { HeightCalibration } from './types';
 
-export const MIN_CALIBRATION_GAP = 0.1;
+const MIN_CALIBRATION_GAP = 0.1;
 
-export const CALIBRATION_TOLERANCE = Number.EPSILON * 8;
+const CALIBRATION_TOLERANCE = Number.EPSILON * 8;
 
-export const DEFAULT_CALIBRATION: Readonly<HeightCalibration> = { head: 0, feet: 1 };
+const DEFAULT_CALIBRATION: Readonly<HeightCalibration> = { head: 0, feet: 1 };
 
 export type CalibrationLine = keyof HeightCalibration;
 

@@ -7,7 +7,7 @@ import {
   resolveTabHeightMm,
 } from './sizes.ts';
 
-export type FigureFitLimit = 'height' | 'width' | 'page';
+type FigureFitLimit = 'height' | 'width' | 'page';
 
 export type FigureFitMm = {
   imageWidthMm: number;
@@ -34,7 +34,7 @@ export const SCALE_BAR_BAND_MM = 10;
 
 export const FLAT_TONGUE_DEPTH_MM = 6;
 
-export const FLAT_TONGUE_INSET_MM = 2;
+const FLAT_TONGUE_INSET_MM = 2;
 
 export type BaseStyle = 'tent' | 'flat' | 'foamboard';
 
@@ -78,7 +78,7 @@ type FlatCutMarks = {
   edgeTicksMm: [number];
 };
 
-export type TentMiniLevels = {
+type TentMiniLevels = {
   floorStripTopMm: number;
   frontTabTopMm: number;
   frontTongueTopMm?: never;
@@ -90,7 +90,7 @@ export type TentMiniLevels = {
   cutMarks: TentCutMarks;
 };
 
-export type FlatMiniLevels = {
+type FlatMiniLevels = {
   floorStripTopMm?: never;
   frontTabTopMm?: never;
   frontTongueTopMm: number;
@@ -107,7 +107,7 @@ type FoamboardCutMarks = {
   edgeTicksMm: [];
 };
 
-export type FoamboardMiniLevels = {
+type FoamboardMiniLevels = {
   floorStripTopMm?: never;
   frontTabTopMm?: never;
   frontTongueTopMm: number;
@@ -173,11 +173,11 @@ export type BackFace = { imageWidthMm: number; imageHeightMm: number; imageOffse
 
 // How a mini can sit on the usable area: as drawn, only turned a quarter, or
 // not at all. Both layout candidates take this as given.
-export type MiniOrientation = 'upright' | 'rotated' | 'oversized';
+type MiniOrientation = 'upright' | 'rotated' | 'oversized';
 
 // What one row will become in print. `empty` covers every row with nothing to
 // print yet: no image, or no copies or sizing dimensions to pack it with.
-export type EntryState = 'empty' | 'loading' | 'failed' | MiniOrientation;
+type EntryState = 'empty' | 'loading' | 'failed' | MiniOrientation;
 
 export type EntryStatus = { state: EntryState; limits: FigureFitLimit[] };
 
@@ -235,10 +235,10 @@ function miniOrientation(mini: PackedMini, opts: PackOptions): MiniOrientation {
 // against A4's 190 mm of usable width. The page would in fact hold about 1.67
 // here — the number is a judgement about how far a figure may spread, not a
 // limit the paper forces.
-export const MAX_WIDTH_TO_SLOT_HEIGHT = 1.5;
+const MAX_WIDTH_TO_SLOT_HEIGHT = 1.5;
 
 // Leave room for raised weapons without letting a short marked gap make a giant mini.
-export const MAX_CALIBRATED_HEIGHT_TO_SLOT_HEIGHT = 2;
+const MAX_CALIBRATED_HEIGHT_TO_SLOT_HEIGHT = 2;
 
 // Convert the slot height to artwork millimetres, dividing by a valid marked gap.
 // Then apply the 2× height cap, width cap, and supplied page-height cap, in order.
@@ -590,9 +590,4 @@ export function resolveMini(
   if (copies.length === 0) return undefined;
 
   return { entryIndex, orientation: miniOrientation(copies[0], opts), limits, copies };
-}
-
-// Keeps entry indices: an entry that is not packable yet leaves a gap.
-export function resolveMinis(entries: PackingEntry[], opts: PackOptions): ResolvedMini[] {
-  return entries.flatMap((entry, entryIndex) => resolveMini(entry, entryIndex, opts) ?? []);
 }

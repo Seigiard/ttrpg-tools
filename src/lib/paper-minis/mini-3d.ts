@@ -1,6 +1,6 @@
 import type { BaseStyle, PackedMini } from './geometry';
 
-export type MiniPartRole =
+type MiniPartRole =
   | 'floorStrip'
   | 'frontTab'
   | 'frontTongue'

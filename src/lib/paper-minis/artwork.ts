@@ -5,7 +5,7 @@ import type { PreparedArtwork } from './types';
 
 export type ArtworkPreparation = { artwork: PreparedArtwork; warning?: string };
 
-export type ArtworkPreparationOptions = {
+type ArtworkPreparationOptions = {
   normalize: boolean;
   isCurrent: () => boolean;
 };

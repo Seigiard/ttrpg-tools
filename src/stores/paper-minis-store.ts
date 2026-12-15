@@ -49,7 +49,7 @@ export type PaperMinisSettings = {
   baseStyle: BaseStyle;
 };
 
-export type NumericInput = { text: string; valid: boolean };
+type NumericInput = { text: string; valid: boolean };
 
 export type PaperMinisInputs = {
   margin: NumericInput;

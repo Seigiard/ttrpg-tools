@@ -21,7 +21,7 @@ export type Placement<M extends PackedMini = PackedMini> = {
   rotated: boolean;
 };
 
-export type PackedPage<M extends PackedMini = PackedMini> = { placements: Placement<M>[] };
+type PackedPage<M extends PackedMini = PackedMini> = { placements: Placement<M>[] };
 
 export type PackResult<M extends PackedMini = PackedMini> = {
   pages: PackedPage<M>[];

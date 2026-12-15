@@ -49,7 +49,7 @@ export interface LocationTable<Biome extends string> {
 export type Season = 'spring' | 'summer' | 'autumn' | 'winter';
 
 /** Одна клетка таблицы погоды: текст погоды + флаг «суровая». */
-export interface WeatherCell {
+interface WeatherCell {
   /** Текст погоды (например «Пасмурно»). */
   ru: string;
   /**
@@ -62,7 +62,7 @@ export interface WeatherCell {
 /**
  * Строка таблицы погоды: диапазон сумм 2d6 + клетки по сезонам.
  * Диапазоны соседних строк должны быть смежными и без пропусков
- * (см. `validateWeatherTable` в `data/weather-table.ts`).
+ * (см. `validateRanges` в `data/range-table.ts`).
  */
 export interface WeatherRangeRow {
   /** Минимальная сумма 2d6 для этой строки (включительно). */
@@ -89,7 +89,7 @@ export interface WeatherTable {
 export type EncounterCheckOutcome = 'encounter' | 'omen' | 'clear';
 
 /** Строка таблицы проверки столкновения: диапазон d6 + исход. */
-export interface EncounterCheckRow {
+interface EncounterCheckRow {
   /** Минимальное значение d6 для строки (включительно). */
   readonly min: number;
   /** Максимальное значение d6 (включительно). */
@@ -102,7 +102,7 @@ export interface EncounterCheckRow {
 }
 
 /** Строка таблицы реакций: диапазон 2d6 + отношение существа. */
-export interface ReactionRow {
+interface ReactionRow {
   /** Минимальная сумма 2d6 (включительно). */
   readonly min: number;
   /** Максимальная сумма 2d6 (включительно). */
@@ -113,12 +113,12 @@ export interface ReactionRow {
   readonly question: string;
 }
 
-export interface EncounterCheckTable {
+interface EncounterCheckTable {
   readonly rows: readonly EncounterCheckRow[];
   readonly roll: RollSpec;
 }
 
-export interface ReactionTable {
+interface ReactionTable {
   readonly rows: readonly ReactionRow[];
   readonly roll: RollSpec;
 }
@@ -133,7 +133,7 @@ export interface EncounterTable {
 export type SettlementType = 'rural' | 'town' | 'city';
 
 /** Категория редкости снаряжения The Black Hack. */
-export type PriceCategoryKey = 'common' | 'rare' | 'exotic';
+type PriceCategoryKey = 'common' | 'rare' | 'exotic';
 
 /** Один товар: название + опциональная аннотация (КИ/ЗБ) + ценовой множитель (броня). */
 export interface PriceItem {
