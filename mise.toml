@@ -52,9 +52,17 @@ run = "typos"
 description = "Agent instruction files (CLAUDE.md)"
 run = "agnix --strict ."
 
+[tasks.knip]
+description = "Unused files, exports and dependencies"
+run = "bunx knip"
+
+[tasks.deps]
+description = "Import layers and cycles (.dependency-cruiser.cjs)"
+run = "bunx depcruise src tests --config .dependency-cruiser.cjs"
+
 [tasks.check]
 description = "Every gate; must pass before a change is done"
 depends = [
   "lint", "format", "typecheck", "test", "size", "test:browser",
-  "secrets", "actions", "typos", "agents",
+  "secrets", "actions", "typos", "agents", "knip", "deps",
 ]
