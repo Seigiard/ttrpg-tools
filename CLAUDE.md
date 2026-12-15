@@ -21,6 +21,8 @@ Single-context: one `GLOSSARY.md` at the repo root and ADRs in `docs/adr/`. See 
 ## Команды
 
 ```sh
+mise install         # один раз: bun и бинарники проверок из mise.toml
+mise run check       # все проверки; то же самое запускает CI
 bun run dev          # дев-сервер, http://localhost:4321
 bun run build        # сборка в dist/
 bun run size         # production build + bundle size check
@@ -34,7 +36,11 @@ bun run typecheck    # astro check
 bun run format       # oxfmt (TS/TSX/CSS); .astro — bun run format:astro (prettier)
 ```
 
-CI (`.github/workflows/ci.yml`) на каждый PR гоняет **lint + format:check + typecheck + test + build + size:check + test:browser** — всё должно проходить. Перед завершением работы прогоняй эти же шаги; `size:check` запускай после сборки. Деплой (Cloudflare Workers + Static Assets) идёт сам из `main`; см. README.
+CI (`.github/workflows/ci.yml`) на каждый PR запускает `mise run check`: lint, format, typecheck, unit- и browser-тесты, build + size, секреты (Betterleaks), workflows (jactionlint), опечатки (typos), CLAUDE.md (agnix), неиспользуемый код (Knip), слои импортов (dependency-cruiser), уязвимости (OSV-Scanner). Работа готова, только когда `mise run check` проходит. Список задач — в `mise.toml`.
+
+Правило проверки не отключай и не ослабляй, чтобы пройти. Исключение узкое (один путь и одно правило), с причиной рядом, и его принимает человек. Исключение для уязвимости в `osv-scanner.toml` получает `ignoreUntil`.
+
+Деплой (Cloudflare Workers + Static Assets) идёт сам из `main`; см. README.
 
 Тесты используют happy-dom через `preload` в `bunfig.toml` (`test-setup.ts`) — DOM доступен без ручной настройки. Алиас `@/` → `src/`.
 
