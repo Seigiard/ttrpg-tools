@@ -7,6 +7,7 @@ betterleaks = "1.10.1"
 jactionlint = "2.7.2"
 typos = "1.53.0"
 "github:agent-sh/agnix" = "0.66.1"
+osv-scanner = "2.7.1"
 
 [tasks.lint]
 description = "Oxlint, warnings fail"
@@ -60,9 +61,13 @@ run = "bunx knip"
 description = "Import layers and cycles (.dependency-cruiser.cjs)"
 run = "bunx depcruise src tests --config .dependency-cruiser.cjs"
 
+[tasks.vulns]
+description = "Known vulnerabilities in bun.lock (exceptions: osv-scanner.toml)"
+run = "osv-scanner scan source --lockfile bun.lock --config osv-scanner.toml"
+
 [tasks.check]
 description = "Every gate; must pass before a change is done"
 depends = [
   "lint", "format", "typecheck", "test", "size", "test:browser",
-  "secrets", "actions", "typos", "agents", "knip", "deps",
+  "secrets", "actions", "typos", "agents", "knip", "deps", "vulns",
 ]
