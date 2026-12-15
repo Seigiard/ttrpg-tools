@@ -16,11 +16,12 @@
     "astro": "astro",
     "test": "bun test",
     "test:browser": "playwright test",
-    "lint": "oxlint src",
+    "lint": "oxlint --deny-warnings src",
     "lint:fix": "oxlint --fix src",
     "format": "oxfmt --ignore-path .gitignore src",
     "format:check": "oxfmt --check --ignore-path .gitignore src",
     "format:astro": "prettier --write '**/*.astro'",
+    "format:astro:check": "prettier --check '**/*.astro'",
     "typecheck": "astro check",
     "deploy": "bun run build && bunx wrangler deploy",
     "prepare": "lefthook install"

@@ -1,0 +1,37 @@
+# One toolchain for developers and CI. `mise install` sets up every tool below;
+# `mise run check` runs every gate, and CI runs the same task.
+
+[tools]
+bun = "1.4.5"
+
+[tasks.lint]
+description = "Oxlint, warnings fail"
+run = "bun run lint"
+
+[tasks.format]
+description = "oxfmt and Prettier (.astro) in check mode"
+run = ["bun run format:check", "bun run format:astro:check"]
+
+[tasks.typecheck]
+run = "bun run typecheck"
+
+[tasks.test]
+description = "Unit tests"
+run = "bun test"
+
+[tasks.build]
+run = "bun run build"
+
+[tasks.size]
+description = "Client bundle budgets"
+depends = ["build"]
+run = "bun run size:check"
+
+[tasks."test:browser"]
+description = "Playwright tests against the built site"
+depends = ["build"]
+run = "bun run test:browser"
+
+[tasks.check]
+description = "Every gate; must pass before a change is done"
+depends = ["lint", "format", "typecheck", "test", "size", "test:browser"]
