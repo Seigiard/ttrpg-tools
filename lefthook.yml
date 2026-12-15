@@ -1,9 +1,12 @@
+# Hooks are a shortcut, not the gate: CI runs `mise run check`, which covers
+# everything below and more.
+
 pre-commit:
   parallel: true
   commands:
     lint:
       glob: 'src/**/*.{ts,tsx}'
-      run: bunx oxlint --no-error-on-unmatched-pattern {staged_files}
+      run: bunx oxlint --deny-warnings --no-error-on-unmatched-pattern {staged_files}
     format-ts:
       glob: 'src/**/*.{ts,tsx,css}'
       run: bunx oxfmt --ignore-path .gitignore {staged_files}
@@ -15,8 +18,21 @@ pre-commit:
     test:
       glob: '*.{ts,tsx}'
       run: bun test
+    secrets:
+      run: mise x -- betterleaks git --pre-commit --staged --no-banner --redact .
+    typos:
+      run: mise x -- typos --force-exclude {staged_files}
 
 pre-push:
+  parallel: true
   commands:
     typecheck:
       run: bun run typecheck
+    knip:
+      run: mise run knip
+    deps:
+      run: mise run deps
+    actions:
+      run: mise run actions
+    agents:
+      run: mise run agents
