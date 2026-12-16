@@ -28,8 +28,8 @@ pre-push:
   commands:
     typecheck:
       run: bun run typecheck
-    knip:
-      run: mise run knip
+    deadcode:
+      run: mise run deadcode
     deps:
       run: mise run deps
     actions:

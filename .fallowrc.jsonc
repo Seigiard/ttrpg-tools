@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/fallow/schema.json",
+  // Resolve symbol use through TypeScript. "complete" fails the run when the
+  // fallow-type-aware package is missing instead of falling back to syntax only.
+  "typeAware": { "enabled": true, "require": "complete" },
+  // Vendored code ships more than this project uses: the shadcn UI kit and the
+  // anti-slop Oxlint plugin. They stay in the graph; only their findings are hidden.
+  "ignoreFindings": ["src/components/ui/**", "tools/oxlint/anti-slop/**"],
+  "rules": {
+    // Opposite of unused-types: it asks to export a type that only its own module
+    // names (component Props, parts of a union). Exporting those would then fail
+    // unused-types, so the two cannot both hold here.
+    "private-type-leaks": "off"
+  }
+}

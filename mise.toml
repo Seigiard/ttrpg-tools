@@ -53,9 +53,9 @@ run = "typos"
 description = "Agent instruction files (CLAUDE.md)"
 run = "agnix --strict ."
 
-[tasks.knip]
-description = "Unused files, exports and dependencies"
-run = "bunx knip"
+[tasks.deadcode]
+description = "Unused files, exports, types and dependencies (fallow, .fallowrc.jsonc)"
+run = "bunx fallow dead-code"
 
 [tasks.deps]
 description = "Import layers and cycles (.dependency-cruiser.cjs)"
@@ -69,5 +69,5 @@ run = "osv-scanner scan source --lockfile bun.lock --config osv-scanner.toml"
 description = "Every gate; must pass before a change is done"
 depends = [
   "lint", "format", "typecheck", "test", "size", "test:browser",
-  "secrets", "actions", "typos", "agents", "knip", "deps", "vulns",
+  "secrets", "actions", "typos", "agents", "deadcode", "deps", "vulns",
 ]

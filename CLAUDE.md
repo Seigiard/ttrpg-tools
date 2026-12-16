@@ -36,7 +36,7 @@ bun run typecheck    # astro check
 bun run format       # oxfmt (TS/TSX/CSS); .astro — bun run format:astro (prettier)
 ```
 
-CI (`.github/workflows/ci.yml`) на каждый PR запускает `mise run check`: lint, format, typecheck, unit- и browser-тесты, build + size, секреты (Betterleaks), workflows (jactionlint), опечатки (typos), CLAUDE.md (agnix), неиспользуемый код (Knip), слои импортов (dependency-cruiser), уязвимости (OSV-Scanner). Работа готова, только когда `mise run check` проходит. Список задач — в `mise.toml`.
+CI (`.github/workflows/ci.yml`) на каждый PR запускает `mise run check`: lint, format, typecheck, unit- и browser-тесты, build + size, секреты (Betterleaks), workflows (jactionlint), опечатки (typos), CLAUDE.md (agnix), неиспользуемый код (fallow), слои импортов (dependency-cruiser), уязвимости (OSV-Scanner). Работа готова, только когда `mise run check` проходит. Список задач — в `mise.toml`.
 
 Правило проверки не отключай и не ослабляй, чтобы пройти. Исключение узкое (один путь и одно правило), с причиной рядом, и его принимает человек. Исключение для уязвимости в `osv-scanner.toml` получает `ignoreUntil`.
 
