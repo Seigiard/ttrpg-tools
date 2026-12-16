@@ -11,7 +11,7 @@ import { atom, type ReadableAtom } from 'nanostores';
 import { pickRange, type RangePick } from '@/data/range-table';
 import type { EncounterTable } from '@/data/types';
 
-export interface EncounterStore {
+interface EncounterStore {
   /** Результат проверки столкновения (d6) или null до первого броска. */
   $check: ReadableAtom<RangePick | null>;
   /** Результат броска реакции (2d6) или null до первого броска. */

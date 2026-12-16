@@ -9,7 +9,7 @@ import {
 
 type FigureFitLimit = 'height' | 'width' | 'page';
 
-export type FigureFitMm = {
+type FigureFitMm = {
   imageWidthMm: number;
   imageHeightMm: number;
   limits: FigureFitLimit[];

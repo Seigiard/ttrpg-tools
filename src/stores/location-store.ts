@@ -19,7 +19,7 @@ export interface Roll<Biome extends string> {
   detailIndex: number;
 }
 
-export interface LocationStore<Biome extends string> {
+interface LocationStore<Biome extends string> {
   /** Активный биом — выбран пользователем. */
   $biome: ReadableAtom<Biome>;
   /** Текущий roll или null до первого броска. */

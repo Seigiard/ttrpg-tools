@@ -8,7 +8,7 @@
  * Возвращает `store` для инспекции содержимого и `restore` — вызывать в `afterEach`.
  */
 
-export interface MockLocalStorageOptions {
+interface MockLocalStorageOptions {
   /** Начальное содержимое хранилища. */
   initial?: Record<string, string>;
   /** Каждый `setItem` бросает исключение. */

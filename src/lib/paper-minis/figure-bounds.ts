@@ -1,4 +1,4 @@
-export type FigureBounds = { x: number; y: number; width: number; height: number };
+type FigureBounds = { x: number; y: number; width: number; height: number };
 
 // Requires width × height RGBA pixels. Any transparency selects the alpha path:
 // alpha > threshold belongs to the figure; no such pixel means no bounds (null).

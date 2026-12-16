@@ -29,8 +29,6 @@ import {
   type PageSizeKey,
 } from './geometry.ts';
 
-export type { PageSizeKey };
-
 const MM_TO_PT = 72 / 25.4;
 
 const mm = (v: number) => v * MM_TO_PT;
@@ -41,7 +39,7 @@ const MARK_GREY = 0.5;
 // A print dialog shrinks the whole sheet by a few per cent, which no amount of
 // care in the layout can undo, so the sheet has to let the user see it happen.
 // 100 mm makes a 3% shrink a 3 mm shortfall, visible against any ruler.
-export const SCALE_BAR_MM = 100;
+const SCALE_BAR_MM = 100;
 
 const SCALE_BAR_Y_FROM_TOP_MM = 5.5;
 
@@ -57,7 +55,7 @@ const SCALE_TEXT_PT = 7;
 
 const SCALE_NOTE_GAP_MM = 1.5;
 
-export const SCALE_BAR_NOTE =
+const SCALE_BAR_NOTE =
   'Print with Scale to Fit. This bar should be 100 mm; if not, reprint the printer test sheet.';
 
 const TEST_SHEET_INSTRUCTION =
@@ -65,7 +63,7 @@ const TEST_SHEET_INSTRUCTION =
 
 const TEST_SHEET_TICK_WIDTH_MM = 0.2;
 
-export type GenerateOptions = PackOptions;
+type GenerateOptions = PackOptions;
 
 export async function generatePDF(
   entries: readonly Entry[],
@@ -575,5 +573,3 @@ function drawLabelBadge(
 function clamp(v: number, lo: number, hi: number): number {
   return v < lo ? lo : v > hi ? hi : v;
 }
-
-export { buildFilename, buildPrinterScaleTestSheetFilename } from './pdf-filenames';

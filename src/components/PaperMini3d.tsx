@@ -13,7 +13,7 @@ import type { PreparedArtwork } from '@/lib/paper-minis/types';
 import { Button } from '@/components/ui/button';
 import { useArtworkUrl } from './use-artwork-url';
 
-export type PaperMini3dProps = {
+type PaperMini3dProps = {
   baseStyle: BaseStyle;
   mini?: PackedMini;
   artwork?: PreparedArtwork | null;

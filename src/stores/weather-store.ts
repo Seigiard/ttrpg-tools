@@ -11,7 +11,7 @@ import type { RangePick } from '@/data/range-table';
 import type { Season, WeatherTable } from '@/data/types';
 import { pickWeather } from '@/data/weather-table';
 
-export interface WeatherStore {
+interface WeatherStore {
   /** Активный сезон — выбран пользователем. */
   $season: ReadableAtom<Season>;
   /** Текущий roll или null до первого броска. */

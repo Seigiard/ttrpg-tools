@@ -18,7 +18,7 @@ import {
   setCalibrationLine as setSessionLine,
   type CalibrationLine,
   type CalibrationRange,
-  type CalibrationSession as CalibrationDraft,
+  type CalibrationDraft,
 } from '@/lib/paper-minis/calibration-session';
 import { canvasToPngBytes } from '@/lib/paper-minis/canvas';
 import {
@@ -38,9 +38,9 @@ import {
 } from '@/lib/paper-minis/sizes';
 import type { Entry, HeightCalibration, MiniSize, PreparedArtwork } from '@/lib/paper-minis/types';
 
-export type MiniRow = Entry & { id: number };
+type MiniRow = Entry & { id: number };
 
-export type PaperMinisSettings = {
+type PaperMinisSettings = {
   pageSize: PageSizeKey;
   marginMm: number;
   printerMeasurementMm?: number;
@@ -51,7 +51,7 @@ export type PaperMinisSettings = {
 
 type NumericInput = { text: string; valid: boolean };
 
-export type PaperMinisInputs = {
+type PaperMinisInputs = {
   margin: NumericInput;
   printerMeasurement: NumericInput;
   rows: Record<
@@ -70,7 +70,7 @@ export type PaperMinisRenderer = (
   settings: Readonly<PackOptions>,
 ) => Promise<Uint8Array>;
 
-export type PaperMinisStoreDependencies = {
+type PaperMinisStoreDependencies = {
   renderer?: PaperMinisRenderer;
   artwork?: PaperMinisArtwork;
 };

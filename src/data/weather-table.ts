@@ -6,7 +6,7 @@
 import { pickRange, type RangePick } from './range-table';
 import type { WeatherTable } from './types';
 
-export type WeatherPick = RangePick;
+type WeatherPick = RangePick;
 
 /**
  * Бросает таблицу погоды и возвращает `{ sum, rowIndex }`.
