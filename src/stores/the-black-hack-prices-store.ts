@@ -15,7 +15,7 @@ import { randomSeed } from '@/lib/seeded-rng';
 
 export type { PricesRolls };
 
-export interface PricesStore {
+interface PricesStore {
   /** Активный тип поселения. */
   $settlement: ReadableAtom<SettlementType>;
   /** Seed текущего «поселения» или null до первого броска. */

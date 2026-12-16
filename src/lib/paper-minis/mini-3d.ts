@@ -20,9 +20,9 @@ export type MiniPart = {
 
 export type MiniPartPose = { yMm: number; zMm: number; psiRad: number };
 
-export type MiniPartEndpoint = { yMm: number; zMm: number };
+type MiniPartEndpoint = { yMm: number; zMm: number };
 
-export type MiniStandPose = { yMinMm: number; yMaxMm: number };
+type MiniStandPose = { yMinMm: number; yMaxMm: number };
 
 export type FoamSlabPose = {
   yMinMm: number;

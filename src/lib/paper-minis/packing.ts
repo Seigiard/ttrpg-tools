@@ -30,7 +30,7 @@ export type PackResult<M extends PackedMini = PackedMini> = {
   entries: EntryStatus[]; // indexed like the input entries
 };
 
-export type ResolvedEntry = { status: EntryStatus; mini: ResolvedMini | undefined };
+type ResolvedEntry = { status: EntryStatus; mini: ResolvedMini | undefined };
 
 // A back file is chosen but not prepared yet. Such an entry is not ready, so
 // it does not print reflected for a moment and then jump to its own back.

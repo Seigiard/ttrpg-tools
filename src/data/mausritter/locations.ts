@@ -10,7 +10,7 @@
 
 import type { LocationRow, LocationTable, RandomTable } from '../types';
 
-export type MausritterBiome = 'countryside' | 'forest' | 'river' | 'human-town';
+type MausritterBiome = 'countryside' | 'forest' | 'river' | 'human-town';
 
 const biomes: readonly MausritterBiome[] = ['countryside', 'forest', 'river', 'human-town'];
 

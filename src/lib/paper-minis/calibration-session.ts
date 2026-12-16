@@ -10,14 +10,14 @@ export type CalibrationLine = keyof HeightCalibration;
 
 export type CalibrationRange = { min: number; max: number };
 
-export type CalibrationSession = {
+export type CalibrationDraft = {
   rowId: number;
   startingLines: HeightCalibration;
   lines: HeightCalibration;
   artworkHeight: number;
 };
 
-export type CalibrationSessionResult =
+type CalibrationSessionResult =
   | { state: 'unchanged' }
   | { state: 'invalid' }
   | { state: 'changed'; calibration: HeightCalibration };
@@ -45,7 +45,7 @@ export function openCalibrationSession(
   saved: HeightCalibration | undefined,
   frontArtworkHeight: number,
   backArtworkHeight = 0,
-): CalibrationSession {
+): CalibrationDraft {
   const source = saved && calibrationGap(saved) !== undefined ? saved : DEFAULT_CALIBRATION;
   const startingLines = { ...source };
   const artworkHeight = Math.max(frontArtworkHeight, backArtworkHeight);
@@ -63,10 +63,10 @@ export function calibrationRange(
 }
 
 export function setCalibrationLine(
-  session: CalibrationSession,
+  session: CalibrationDraft,
   line: CalibrationLine,
   fraction: number,
-): CalibrationSession {
+): CalibrationDraft {
   const { min, max } = calibrationRange(session.lines, line);
   const next = Math.min(Math.max(fraction, min), max);
 
@@ -76,16 +76,16 @@ export function setCalibrationLine(
 }
 
 export function moveCalibrationLine(
-  session: CalibrationSession,
+  session: CalibrationDraft,
   line: CalibrationLine,
   pixels: number,
-): CalibrationSession {
+): CalibrationDraft {
   if (session.artworkHeight <= 0) return session;
 
   return setCalibrationLine(session, line, session.lines[line] + pixels / session.artworkHeight);
 }
 
-export function calibrationSessionResult(session: CalibrationSession): CalibrationSessionResult {
+export function calibrationSessionResult(session: CalibrationDraft): CalibrationSessionResult {
   if (calibrationGap(session.lines) === undefined) return { state: 'invalid' };
 
   const unchanged =

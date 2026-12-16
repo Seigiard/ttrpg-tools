@@ -44,7 +44,7 @@ const CATEGORY_NAMES: Record<SizeCategory, string> = {
   gargantuan: 'Громадный',
 };
 
-export type HeightSlotSpec = {
+type HeightSlotSpec = {
   category: SizeCategory;
   grade?: 'short' | 'tall'; // set only where a category carries more than one slot
   realHeight: string; // the height the slot is graded at, as the interface states it

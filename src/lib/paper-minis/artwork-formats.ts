@@ -4,7 +4,7 @@ const ARTWORK_MIME_TYPES = {
   webp: ['image/webp'],
 } as const;
 
-export type ArtworkFormat = keyof typeof ARTWORK_MIME_TYPES;
+type ArtworkFormat = keyof typeof ARTWORK_MIME_TYPES;
 
 export type PreparedArtworkFormat = Exclude<ArtworkFormat, 'webp'>;
 
