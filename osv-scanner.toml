@@ -1,0 +1,20 @@
+# Known advisories that cannot be fixed yet. Each entry stops being ignored
+# on its ignoreUntil date, so the gate fails again and the entry gets a fresh look.
+
+# css-what 7 comes in through astro -> svgo, and svgo pins ^7.0.0; the fix is in
+# css-what 8.1.0. svgo only optimises the project's own SVGs at build time,
+# so no untrusted selector reaches the parser.
+[[IgnoredVulns]]
+id = "GHSA-2xp8-p559-r942"
+ignoreUntil = 2027-03-15
+reason = "css-what 7 via astro -> svgo (^7.0.0); fix needs css-what 8.1.0. Build-time only, own SVGs."
+
+[[IgnoredVulns]]
+id = "GHSA-4x64-245j-54h4"
+ignoreUntil = 2027-03-15
+reason = "css-what 7 via astro -> svgo (^7.0.0); fix needs css-what 8.1.0. Build-time only, own SVGs."
+
+[[IgnoredVulns]]
+id = "GHSA-9j36-46c5-8qff"
+ignoreUntil = 2027-03-15
+reason = "css-what 7 via astro -> svgo (^7.0.0); fix needs css-what 8.1.0. Build-time only, own SVGs."

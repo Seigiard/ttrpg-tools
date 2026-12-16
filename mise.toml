@@ -1,0 +1,73 @@
+# One toolchain for developers and CI. `mise install` sets up every tool below;
+# `mise run check` runs every gate, and CI runs the same task.
+
+[tools]
+bun = "1.4.5"
+betterleaks = "1.10.1"
+jactionlint = "2.7.2"
+typos = "1.53.0"
+"github:agent-sh/agnix" = "0.66.1"
+osv-scanner = "2.7.1"
+
+[tasks.lint]
+description = "Oxlint, warnings fail"
+run = "bun run lint"
+
+[tasks.format]
+description = "oxfmt and Prettier (.astro) in check mode"
+run = ["bun run format:check", "bun run format:astro:check"]
+
+[tasks.typecheck]
+run = "bun run typecheck"
+
+[tasks.test]
+description = "Unit tests"
+run = "bun test"
+
+[tasks.build]
+run = "bun run build"
+
+[tasks.size]
+description = "Client bundle budgets"
+depends = ["build"]
+run = "bun run size:check"
+
+[tasks."test:browser"]
+description = "Playwright tests against the built site"
+depends = ["build"]
+run = "bun run test:browser"
+
+[tasks.secrets]
+description = "Committed secrets in the working tree and git history"
+run = ["betterleaks dir --no-banner --redact .", "betterleaks git --no-banner --redact ."]
+
+[tasks.actions]
+description = "GitHub Actions workflows and dependabot.yml"
+run = "jactionlint"
+
+[tasks.typos]
+description = "Spelling in code and docs"
+run = "typos"
+
+[tasks.agents]
+description = "Agent instruction files (CLAUDE.md)"
+run = "agnix --strict ."
+
+[tasks.knip]
+description = "Unused files, exports and dependencies"
+run = "bunx knip"
+
+[tasks.deps]
+description = "Import layers and cycles (.dependency-cruiser.cjs)"
+run = "bunx depcruise src tests --config .dependency-cruiser.cjs"
+
+[tasks.vulns]
+description = "Known vulnerabilities in bun.lock (exceptions: osv-scanner.toml)"
+run = "osv-scanner scan source --lockfile bun.lock --config osv-scanner.toml"
+
+[tasks.check]
+description = "Every gate; must pass before a change is done"
+depends = [
+  "lint", "format", "typecheck", "test", "size", "test:browser",
+  "secrets", "actions", "typos", "agents", "knip", "deps", "vulns",
+]

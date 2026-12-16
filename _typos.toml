@@ -1,0 +1,8 @@
+# Words typos reads as misspellings but that are correct here.
+[default.extend-words]
+# "NdX" dice notation (N dice with X sides) splits into "Nd" + "X".
+Nd = "Nd"
+# Tailwind logical margin utilities: -mis-* (margin-inline-start).
+mis = "mis"
+# "PNGs" splits into "PN" + "Gs".
+PN = "PN"

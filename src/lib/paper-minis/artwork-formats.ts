@@ -1,4 +1,4 @@
-export const ARTWORK_MIME_TYPES = {
+const ARTWORK_MIME_TYPES = {
   png: ['image/png'],
   jpg: ['image/jpeg', 'image/jpg'],
   webp: ['image/webp'],

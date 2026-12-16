@@ -10,7 +10,7 @@ type Measurement = {
   artworkHeightMm: number;
 };
 
-export const pdf70Measurements: readonly Measurement[] = [
+const pdf70Measurements: readonly Measurement[] = [
   { page: 1, row: 'top', x: [33, 507], slot: 'large-tall', artworkHeightMm: 82 },
   { page: 1, row: 'top', x: [532, 880], slot: 'medium', artworkHeightMm: 35 },
   { page: 1, row: 'top', x: [905, 1210], slot: 'medium', artworkHeightMm: 35 },

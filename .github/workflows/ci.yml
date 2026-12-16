@@ -6,16 +6,26 @@ on:
   pull_request:
     branches: [ main ]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v7
-
-      - name: Setup bun
-        uses: oven-sh/setup-bun@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          bun-version: latest
+          persist-credentials: false
+          # Betterleaks scans the whole git history.
+          fetch-depth: 0
+
+      # Installs the versions pinned in mise.toml, the same ones developers use.
+      - uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5.6.1
 
       - name: Install
         run: bun install --frozen-lockfile
@@ -23,40 +33,21 @@ jobs:
       - name: Install Chromium
         run: bunx playwright install --with-deps chromium
 
-      - name: Lint
-        run: bun run lint
-
-      - name: Format check
-        run: bun run format:check
-
-      - name: Typecheck
-        run: bun run typecheck
-
-      - name: Unit tests
-        run: bun test
-
-      - name: Build
-        run: bun run build
-
-      - name: Check client bundle sizes
-        run: bun run size:check
-
-      - name: Paper minis browser tests
-        run: bun run test:browser
+      - name: Check
+        run: mise run check
 
   size-report:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
       pull-requests: write
     steps:
-      - uses: actions/checkout@v7
+      # size-limit-action switches to the base branch with git; keep the token.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Setup bun
-        uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: latest
+      - uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5.6.1
 
       # The action checks out the base branch after measuring the PR. Keep the
       # tool and PR budgets outside the checkout, even if the base lacks them.
@@ -68,7 +59,7 @@ jobs:
           bun install --cwd "$RUNNER_TEMP/size-limit" --ignore-scripts
 
       - name: Report bundle size changes
-        uses: andresz1/size-limit-action@v1.8.0
+        uses: andresz1/size-limit-action@94bc357df29c36c8f8d50ea497c3e225c3c95d1d # v1.8.0
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           package_manager: bun

@@ -20,7 +20,9 @@
 ## Разработка
 
 ```sh
+mise install       # bun и бинарники проверок, версии из mise.toml
 bun install
+mise run check     # все проверки, как в CI
 bun run dev        # http://localhost:4321
 bun run build      # сборка в dist/
 bun run size       # production build + bundle size check
@@ -90,7 +92,7 @@ bun run deploy   # build + wrangler deploy
 
 **Если что-то отвалится:** проверь в Cloudflare → Project → Build logs. Чаще всего — несовместимость версий Node/Bun или забытый `BUN_VERSION`.
 
-CI на GitHub Actions проверяет lint + format + unit + browser + typecheck + build + bundle size на PR (`.github/workflows/ci.yml`) — Cloudflare сам деплоит, GA только страхует от слома `main`.
+CI на GitHub Actions запускает на PR `mise run check` (`.github/workflows/ci.yml`): lint, format, тесты, typecheck, build, bundle size, секреты, уязвимости, неиспользуемый код и слои импортов. Раз в неделю `.github/workflows/scheduled.yml` заново проверяет уязвимости — Cloudflare сам деплоит, GA только страхует от слома `main`.
 
 ## Документация
 
