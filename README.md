@@ -44,12 +44,12 @@ bun run typecheck  # astro check
 
 [Size Limit](https://github.com/ai/size-limit) checks production assets in
 `dist/_astro/` with Brotli compression. `.size-limit.json` sets aggregate budgets
-of **360 kB for JavaScript** and **10 kB for CSS**. JavaScript includes all chunks,
+of **360 kB for JavaScript** and **10.5 kB for CSS**. JavaScript includes all chunks,
 including lazy PDF and ZIP exports. These totals measure the whole site's assets,
 not the initial download of a single page.
 
-The initial baseline is 287.23 kB of JavaScript and 7.57 kB of CSS. Budgets leave
-about 25% headroom, rounded up. CI runs `bun run size:check` after its build and
+The initial baseline is 287.23 kB of JavaScript and 7.57 kB of CSS. The original budgets included
+about 25% headroom. The CSS budget includes the responsive announcement editor. CI runs `bun run size:check` after its build and
 fails if a budget is exceeded or a configured asset glob has no matches. Run
 `bun run size` locally for a fresh build. Investigate unexpected growth before
 changing a budget; explain intentional increases in the PR.
