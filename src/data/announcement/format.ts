@@ -9,10 +9,12 @@ export const draftSchema = z.object({
   format: z.catch(z.enum(choices.format.options), choices.format.initial),
   system: z.string(),
   location: z.catch(z.enum(choices.location.options), choices.location.initial),
-  experience: z.catch(z.enum(choices.experience.options), choices.experience.initial),
+  experience: z.pipe(
+    z.transform((value) => (value === 'требуется' ? 'обязателен' : value)),
+    z.catch(z.enum(choices.experience.options), choices.experience.initial),
+  ),
   duration: z.catch(z.enum(choices.duration.options), choices.duration.initial),
   price: z.catch(z.enum(choices.price.options), choices.price.initial),
-  dateFormat: z.catch(z.enum(choices.dateFormat.options), choices.dateFormat.initial),
   languages: z.array(z.enum(languages)),
   players: z.string(),
   taken: z.string(),
@@ -20,7 +22,13 @@ export const draftSchema = z.object({
 
 export type Draft = z.output<typeof draftSchema>;
 
+interface Part {
+  text: string;
+  style?: 'bold' | 'italic' | 'boldItalic';
+}
+
 interface Post {
+  parts: Part[];
   text: string;
   error: string;
   length: number;
@@ -40,30 +48,57 @@ export function announcement(draft: Draft): Post {
 
   const indicator = free === 0 ? '🔴' : free === 1 ? '🟡' : '🟢';
 
-  const details = [
-    date && '📆Дата: ' + formatDate(date, draft.dateFormat),
-    time && '⏰Время: ' + time,
-    '⏳Длительность: ' + draft.duration,
-    '📍Место: ' + draft.location,
-    '👀Опыт: ' + draft.experience,
-    draft.system.trim() && '🎮Игровая система: ' + draft.system.trim(),
-    draft.languages.length && '🌍Язык: ' + draft.languages.join('/'),
-    '🧙🏻‍♂️Мастер: ' + master,
-    '💰Цена: ' + draft.price,
-  ];
+  const parts: Part[] = [];
 
-  const text = [
-    [title.trim(), draft.format].filter(Boolean).join('\n'),
-    details.filter(Boolean).join('\n'),
-    validSeats && `🫂Игроков: ${total}\n${indicator}Свободные места: ${free}/${total}`,
-    description.trim() && 'Описание:\n' + description.trim(),
-  ]
-    .filter(Boolean)
-    .join('\n\n');
+  function add(text: string, style?: Part['style']) {
+    parts.push({ text, style });
+  }
 
+  if (title.trim()) {
+    add(title.trim(), 'bold');
+    add('\n');
+  }
+
+  add(draft.format + '\n');
+
+  if (date) {
+    add('\n📆 Дата: ');
+    add(formatDate(date), 'bold');
+  }
+
+  if (time) {
+    add('\n⏰ Время: ');
+    add(time, 'bold');
+  }
+
+  add('\n⏳ Длительность: ');
+  add(draft.duration, 'bold');
+  add('\n📍 Место: ');
+  add(draft.location, 'italic');
+  add('\n👀 Опыт: ' + draft.experience);
+
+  if (draft.system.trim()) add('\n🎮 Игровая система: ' + draft.system.trim());
+
+  if (draft.languages.length) add('\n🌍 Язык: ' + draft.languages.join('/'));
+  add('\n🧙🏻‍♂️ Мастер: ' + master);
+  add('\n💰 Цена: ');
+  const [amount, ...note] = draft.price.split(' ');
+  add(amount, 'bold');
+
+  if (note.length) add(' ' + note.join(' '), 'boldItalic');
+
+  if (validSeats) add(`\n\n🫂 Игроков: ${total}\n${indicator} Свободные места: ${free}/${total}`);
+
+  if (description.trim()) {
+    add('\n\n');
+    add('Описание:', 'italic');
+    add('\n' + description.trim());
+  }
+
+  const text = parts.map((part) => part.text).join('');
   const length = Array.from(text).length;
 
-  return { text, error: validationError(draft, validSeats, length), length };
+  return { parts, text, error: validationError(draft, validSeats, length), length };
 }
 
 function validationError(draft: Draft, validSeats: boolean, length: number) {
@@ -82,14 +117,9 @@ function validationError(draft: Draft, validSeats: boolean, length: number) {
   return '';
 }
 
-function formatDate(date: string, format: Draft['dateFormat']) {
+function formatDate(date: string) {
   const [year, month, day] = date.split('-');
-  const short = `${day}.${month}`;
-
-  if (format === 'ДД.ММ') return short;
-  const full = `${short}.${year}`;
-
-  if (format === 'ДД.ММ.ГГГГ') return full;
+  const full = `${day}.${month}.${year}`;
   const weekday = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'][new Date(date).getUTCDay()];
 
   return `${full}, ${weekday}`;

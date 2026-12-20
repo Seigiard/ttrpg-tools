@@ -10,7 +10,6 @@ test('formats a Sunday and the last open seat in a Telegram post', () => {
   store.update({
     title: '🔥 Маяк',
     date: '2027-01-03',
-    dateFormat: 'ДД.ММ.ГГГГ, день недели',
     players: '7',
     taken: '6',
     description: 'Туман.\n\nГаснет свет.',
@@ -22,9 +21,9 @@ test('formats a Sunday and the last open seat in a Telegram post', () => {
   // #then
   expect([lines[0], lines[3], ...lines.slice(-7)]).toEqual([
     '🔥 Маяк',
-    '📆Дата: 03.01.2027, вс',
-    '🫂Игроков: 7',
-    '🟡Свободные места: 1/7',
+    '📆 Дата: 03.01.2027, вс',
+    '🫂 Игроков: 7',
+    '🟡 Свободные места: 1/7',
     '',
     'Описание:',
     'Туман.',

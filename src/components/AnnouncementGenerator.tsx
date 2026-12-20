@@ -1,5 +1,5 @@
 import { useStore } from '@nanostores/react';
-import { useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { Label } from 'react-aria-components';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -21,6 +21,7 @@ const pair = 'flex gap-4';
 const heading = 'font-display text-2xl text-text';
 
 export default function AnnouncementGenerator() {
+  const article = useRef<HTMLElement>(null);
   const store = useMemo(createAnnouncementStore, []);
   const draft = useStore(store.$draft);
   const post = useStore(store.$post);
@@ -38,7 +39,14 @@ export default function AnnouncementGenerator() {
     }
 
     try {
-      await navigator.clipboard.writeText(post.text);
+      if (!article.current) return;
+
+      const item = new ClipboardItem({
+        'text/html': new Blob([article.current.innerHTML], { type: 'text/html' }),
+        'text/plain': new Blob([post.text], { type: 'text/plain' }),
+      });
+
+      await navigator.clipboard.write([item]);
       setNotice('Анонс скопирован');
     } catch {
       setPreview(true);
@@ -187,12 +195,11 @@ export default function AnnouncementGenerator() {
             </label>
             {select('format')}
             {select('duration')}
-            {select('dateFormat')}
             {select('location')}
             {select('price')}
+            {select('experience')}
           </div>
           <div className="grid gap-4 text-sm">
-            {select('experience')}
             <fieldset>
               <legend>Язык игры</legend>
               <div className="flex flex-wrap gap-4">
@@ -224,9 +231,35 @@ export default function AnnouncementGenerator() {
             <h2 className={heading}>Анонс в Telegram</h2>
             <span className="font-mono text-xs text-text-muted">{post.length} / 4096</span>
           </div>
-          <div className="max-h-[60dvh] overflow-auto px-4 text-base leading-relaxed whitespace-pre-wrap wrap-anywhere">
-            {post.text}
-          </div>
+          <article
+            ref={article}
+            aria-label="Текст анонса"
+            className="max-h-[60dvh] overflow-auto px-4 text-base leading-tight whitespace-pre-wrap wrap-anywhere"
+          >
+            {post.parts.map(({ text, style }, index) => {
+              if (style === 'bold') return <strong key={index}>{text}</strong>;
+
+              if (style === 'italic') return <em key={index}>{text}</em>;
+
+              if (style === 'boldItalic')
+                return (
+                  <strong key={index}>
+                    <em>{text}</em>
+                  </strong>
+                );
+
+              return (
+                <Fragment key={index}>
+                  {text.split('\n').map((line, i) => (
+                    <Fragment key={i}>
+                      {i > 0 && <br />}
+                      {line}
+                    </Fragment>
+                  ))}
+                </Fragment>
+              );
+            })}
+          </article>
         </Card>
         <div className="mbs-3 grid gap-2 text-sm">
           {storageError && (
