@@ -18,9 +18,6 @@ pre-commit:
       glob: '*.astro'
       run: bunx prettier --write {staged_files}
       stage_fixed: true
-    test:
-      glob: '*.{ts,tsx}'
-      run: bun test
     secrets:
       run: mise x -- betterleaks git --pre-commit --staged --no-banner --redact .
     typos:
@@ -29,6 +26,8 @@ pre-commit:
 pre-push:
   parallel: true
   commands:
+    test:
+      run: mise run test
     typecheck:
       run: bun run typecheck
     deadcode:
