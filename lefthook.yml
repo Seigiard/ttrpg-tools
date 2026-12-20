@@ -7,6 +7,9 @@ pre-commit:
     lint:
       glob: 'src/**/*.{ts,tsx}'
       run: bunx oxlint --deny-warnings --no-error-on-unmatched-pattern {staged_files}
+    css:
+      glob: 'src/**/*.css'
+      run: bunx stylelint --max-warnings 0 {staged_files}
     format-ts:
       glob: 'src/**/*.{ts,tsx,css}'
       run: bunx oxfmt --ignore-path .gitignore {staged_files}
