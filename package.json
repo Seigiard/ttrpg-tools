@@ -53,7 +53,7 @@
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "4.14.1",
     "@happy-dom/global-registrator": "^21.0.4",
-    "@oxlint/plugins": "1.86.0",
+    "@oxlint/plugins": "1.97.0",
     "@playwright/test": "^1.66.0",
     "@size-limit/file": "^14.3.0",
     "@testing-library/dom": "^10.4.2",
@@ -63,13 +63,13 @@
     "fallow": "3.58.0",
     "fallow-type-aware": "3.58.0",
     "lefthook": "^2.3.3",
-    "oxfmt": "^0.72.0",
-    "oxlint": "1.86.0",
+    "oxfmt": "^0.82.0",
+    "oxlint": "1.97.0",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
     "size-limit": "^14.3.0",
     "stylelint": "18.2.0",
     "stylelint-config-recommended": "19.1.0",
-    "typescript": "^6.0.3"
+    "typescript": "^7.0.2"
   }
 }
