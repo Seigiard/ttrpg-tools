@@ -28,15 +28,18 @@ bun run build        # сборка в dist/
 bun run size         # production build + bundle size check
 bun run size:check   # check an existing dist/ build
 bun test             # unit-тесты
-bun run test:browser # Playwright/Chromium: browser-тесты Paper minis
+bun run test:browser # Playwright/Chromium: браузерные тесты и проверка доступности (axe-core)
 bun test src/data/range-table.test.ts   # один файл
 bun test -t "pickRange"                  # по паттерну имени describe/test
 bun run lint         # oxlint (TS/TSX)
+mise run css         # Stylelint для CSS в src/
 bun run typecheck    # astro check
 bun run format       # oxfmt (TS/TSX/CSS); .astro — bun run format:astro (prettier)
 ```
 
-CI (`.github/workflows/ci.yml`) на каждый PR запускает `mise run check`: lint, format, typecheck, unit- и browser-тесты, build + size, секреты (Betterleaks), workflows (jactionlint), опечатки (typos), CLAUDE.md (agnix), неиспользуемый код (fallow), слои импортов (dependency-cruiser), уязвимости (OSV-Scanner). Работа готова, только когда `mise run check` проходит. Список задач — в `mise.toml`.
+CI (`.github/workflows/ci.yml`) на каждый PR запускает `mise run check`: lint, Stylelint, format, typecheck, unit- и browser-тесты, build + size, секреты (Betterleaks), workflows (jactionlint), опечатки (typos), CLAUDE.md (agnix), неиспользуемый код (fallow), слои импортов (dependency-cruiser), уязвимости (OSV-Scanner). Работа готова, только когда `mise run check` проходит. Список задач — в `mise.toml`.
+
+При добавлении страницы включи её маршрут в `tests/accessibility.e2e.ts`. Не редактируй вручную `dist/`, `.astro/` и `bun.lock`. Их создают Astro и Bun.
 
 Правило проверки не отключай и не ослабляй, чтобы пройти. Исключение узкое (один путь и одно правило), с причиной рядом, и его принимает человек. Исключение для уязвимости в `osv-scanner.toml` получает `ignoreUntil`.
 
