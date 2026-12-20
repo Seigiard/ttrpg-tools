@@ -58,7 +58,7 @@ function CheckSection({ table, roll, onRoll }: SectionProps) {
         Проверить (d6)
       </Button>
 
-      <Card data-testid="check-result-card">
+      <Card aria-live="polite" aria-atomic="true" data-testid="check-result-card">
         <CardHeader>
           <div className="flex items-center justify-between">
             <span className="font-mono text-xs uppercase tracking-wider text-text-muted">
@@ -118,7 +118,7 @@ function ReactionSection({ table, roll, onRoll }: SectionProps) {
         Бросить реакцию (2d6)
       </Button>
 
-      <Card data-testid="reaction-result-card">
+      <Card aria-live="polite" aria-atomic="true" data-testid="reaction-result-card">
         <CardHeader>
           <div className="flex items-center justify-between">
             <span className="font-mono text-xs uppercase tracking-wider text-text-muted">

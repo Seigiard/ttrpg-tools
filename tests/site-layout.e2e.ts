@@ -1,6 +1,6 @@
 import { expect, test, type Locator } from '@playwright/test';
 
-async function measureTabLayout(controls: Locator) {
+async function measureOptionLayout(controls: Locator) {
   return controls.evaluateAll((controls) => {
     const wrappedLabels: (string | null)[] = [];
     const overflowingLabels: (string | null)[] = [];
@@ -21,9 +21,7 @@ async function measureTabLayout(controls: Locator) {
           textLeft = Math.min(textLeft, box.left);
           textRight = Math.max(textRight, box.right);
 
-          const line = lineBoxes.find(
-            (line) => box.top < line.bottom && box.bottom > line.top,
-          );
+          const line = lineBoxes.find((line) => box.top < line.bottom && box.bottom > line.top);
 
           if (line) {
             line.top = Math.min(line.top, box.top);
@@ -39,9 +37,11 @@ async function measureTabLayout(controls: Locator) {
       const controlBox = control.getBoundingClientRect();
 
       if (lineBoxes.length !== 1) wrappedLabels.push(control.textContent);
+
       if (textLeft < controlBox.left || textRight > controlBox.right) {
         overflowingLabels.push(control.textContent);
       }
+
       heights.add(controlBox.height);
     }
 
@@ -94,6 +94,7 @@ for (const route of routes) {
         return [button.getAttribute('aria-label') ?? button.textContent?.trim()];
       }),
     );
+
     expect(undersized).toEqual([]);
   });
 }
@@ -128,24 +129,26 @@ for (const direction of ['ltr', 'rtl']) {
             })
             .map((row) => row.getAttribute('data-hit')),
         );
+
       expect(markedRows).toEqual(['true']);
     }
   });
 }
 
-test('the selected generator tab has the primary fill while unselected tabs stay transparent', async ({
+test('the selected generator option has the primary fill while unselected options stay transparent', async ({
   page,
 }) => {
   // #given
   await page.goto('/mausritter/locations/');
   await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
-  const selected = page.getByRole('tab', { selected: true });
-  const unselected = page.getByRole('tab', { selected: false }).first();
+  const selected = page.getByRole('toolbar').getByRole('button', { pressed: true });
+  const unselected = page.getByRole('toolbar').getByRole('button', { pressed: false }).first();
 
   // #when
   await expect
     .poll(() => selected.evaluate((element) => getComputedStyle(element).backgroundColor))
     .not.toBe('');
+
   const appearance = await Promise.all(
     [selected, unselected].map((tab) =>
       tab.evaluate((element) => {
@@ -169,14 +172,16 @@ test('the selected generator tab has the primary fill while unselected tabs stay
   ]);
 });
 
-test('arrowing between price tabs does not change the generator until Enter activates it', async ({
+test('arrowing between settlement options does not change the generator until Enter activates it', async ({
   page,
 }) => {
   // #given
   await page.goto('/the-black-hack/prices/');
   await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
-  const rural = page.getByRole('tab', { name: 'Сельская местность', exact: true });
-  await expect(rural).toHaveAttribute('aria-selected', 'true');
+  const rural = page
+    .getByRole('toolbar')
+    .getByRole('button', { name: 'Сельская местность', exact: true });
+  await expect(rural).toHaveAttribute('aria-pressed', 'true');
   await expect(page).toHaveURL(/\/the-black-hack\/prices\/\?s=rural&r=[0-9a-z]{1,7}\.[0-9a-z]+$/);
   const urlBeforeFocus = page.url();
   const priceBeforeFocus = await page.getByTestId('item-price').first().textContent();
@@ -184,8 +189,9 @@ test('arrowing between price tabs does not change the generator until Enter acti
 
   // #when
   await page.keyboard.press('ArrowRight');
+
   const afterArrow = {
-    selected: await page.getByRole('tab', { selected: true }).textContent(),
+    selected: await page.getByRole('toolbar').getByRole('button', { pressed: true }).textContent(),
     categories: await page
       .locator('section[data-testid^="category-"]')
       .evaluateAll((sections) => sections.map((section) => section.getAttribute('data-testid'))),
@@ -193,10 +199,12 @@ test('arrowing between price tabs does not change the generator until Enter acti
       (await page.getByTestId('item-price').first().textContent()) === priceBeforeFocus,
     urlUnchanged: page.url() === urlBeforeFocus,
   };
+
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/the-black-hack\/prices\/\?s=town&r=[0-9a-z]{1,7}\.[0-9a-z]+$/);
+
   const afterActivation = {
-    selected: await page.getByRole('tab', { selected: true }).textContent(),
+    selected: await page.getByRole('toolbar').getByRole('button', { pressed: true }).textContent(),
     categories: await page
       .locator('section[data-testid^="category-"]')
       .evaluateAll((sections) => sections.map((section) => section.getAttribute('data-testid'))),
@@ -221,7 +229,7 @@ test('arrowing between price tabs does not change the generator until Enter acti
 
 for (const route of ['/mausritter/locations/', '/mausritter/weather/', '/the-black-hack/prices/']) {
   for (const width of [320, 768]) {
-    test(`${route} keeps tab labels inside equal-height controls at ${width}px`, async ({
+    test(`${route} keeps option labels inside equal-height controls at ${width}px`, async ({
       page,
     }) => {
       // #given
@@ -230,14 +238,14 @@ for (const route of ['/mausritter/locations/', '/mausritter/weather/', '/the-bla
       // #when
       await page.goto(route);
       await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
-      const tabs = page.getByRole('tab');
+      const tabs = page.getByRole('toolbar').getByRole('button');
       await expect(tabs.first()).toBeVisible();
 
       // #then
-      // React Aria replaces the hydrated tabs with new nodes after the island loses `ssr`,
-      // so a single measurement can catch the detached nodes; poll until the settled tabs answer.
+      // React Aria replaces the hydrated controls with new nodes after the island loses `ssr`,
+      // so a single measurement can catch the detached nodes; poll until the settled controls answer.
       await expect
-        .poll(() => measureTabLayout(tabs))
+        .poll(() => measureOptionLayout(tabs))
         .toEqual({ wrappedLabels: [], overflowingLabels: [], unequalHeights: false });
     });
   }

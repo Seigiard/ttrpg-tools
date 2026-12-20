@@ -4,7 +4,7 @@ import { referenceHitClass } from '@/components/ReferenceList';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { GeneratorOptions } from '@/components/GeneratorOptions';
 import type { Season, WeatherTable } from '@/data/types';
 import { formatRangeLabel, type RangePick } from '@/data/range-table';
 import { createWeatherStore } from '@/stores/weather-store';
@@ -27,26 +27,15 @@ export function WeatherGenerator({ table }: Props) {
     }
   }, [store]);
 
-  const handleSeasonChange = (next: string | number | null) => {
-    const selected = table.seasons.find((candidate) => candidate === next);
-
-    if (selected !== undefined) store.setSeason(selected);
-  };
-
   return (
     <div className="flex flex-col gap-8">
-      <div className="flex flex-col gap-3">
-        <span className="font-mono text-xs uppercase tracking-wider text-text-muted">Сезон</span>
-        <Tabs value={season} onValueChange={handleSeasonChange}>
-          <TabsList>
-            {table.seasons.map((s) => (
-              <TabsTrigger key={s} value={s}>
-                {table.seasonLabels[s]}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-        </Tabs>
-      </div>
+      <GeneratorOptions
+        label="Сезон"
+        options={table.seasons}
+        labels={table.seasonLabels}
+        value={season}
+        onChange={store.setSeason}
+      />
 
       <Button size="lg" onClick={store.rollWeather} data-testid="roll-button">
         Бросить погоду
@@ -70,7 +59,7 @@ function ResultCard({ table, season, roll }: ResultCardProps) {
   const loading = !cell;
 
   return (
-    <Card data-testid="result-card">
+    <Card aria-live="polite" aria-atomic="true" data-testid="result-card">
       <CardHeader>
         <div className="flex items-center justify-between">
           <span className="font-mono text-xs uppercase tracking-wider text-text-muted">
@@ -113,11 +102,11 @@ function ReferenceTable({ table, season, roll }: ReferenceTableProps) {
 
   return (
     <section className="flex flex-col gap-3" data-testid="reference-weather">
-      <h3 className="font-mono text-xs uppercase tracking-wider text-text-muted">
+      <h2 className="font-mono text-xs uppercase tracking-wider text-text-muted">
         Таблица погоды · 2d6
-      </h3>
+      </h2>
       <div className="overflow-x-auto">
-        <table className="w-full border-collapse text-sm">
+        <table aria-label="Погода по сезонам" className="w-full border-collapse text-sm">
           <thead>
             <tr className="border-be border-border">
               <th className="px-2 py-2 text-start font-mono text-xs font-medium uppercase tracking-wider text-text-muted">
@@ -147,7 +136,12 @@ function ReferenceTable({ table, season, roll }: ReferenceTableProps) {
                   data-row-index={i}
                   className="border-be border-border last:border-0"
                 >
-                  <td className="px-2 py-1.5 font-mono text-xs text-text-muted">{rangeLabel}</td>
+                  <th
+                    scope="row"
+                    className="px-2 py-1.5 text-start font-mono text-xs font-normal text-text-muted"
+                  >
+                    {rangeLabel}
+                  </th>
                   {table.seasons.map((s) => {
                     const c = row.cells[s];
                     const isHit = isHitRow && s === season;

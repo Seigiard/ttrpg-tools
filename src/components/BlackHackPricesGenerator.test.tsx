@@ -82,7 +82,7 @@ describe('BlackHackPricesGenerator', () => {
 
     render(<BlackHackPricesGenerator table={blackHackPrices} />);
 
-    expect(screen.getByRole('tab', { selected: true }).textContent).toBe('Большой город');
+    expect(screen.getByRole('button', { pressed: true }).textContent).toBe('Большой город');
     expect(storage.store.get(STORAGE_KEY)).toBe(urlQuery);
   });
 
@@ -93,7 +93,7 @@ describe('BlackHackPricesGenerator', () => {
 
     render(<BlackHackPricesGenerator table={blackHackPrices} />);
 
-    expect(screen.getByRole('tab', { selected: true }).textContent).toBe('Город');
+    expect(screen.getByRole('button', { pressed: true }).textContent).toBe('Город');
     expect(window.location.search).toBe(`?${storedQuery}`);
   });
 
@@ -104,7 +104,7 @@ describe('BlackHackPricesGenerator', () => {
 
     render(<BlackHackPricesGenerator table={blackHackPrices} />);
 
-    expect(screen.getByRole('tab', { selected: true }).textContent).toBe('Город');
+    expect(screen.getByRole('button', { pressed: true }).textContent).toBe('Город');
   });
 
   test('эффект синхронизации не перезаписывает входящий URL-стейт промежуточным состоянием', () => {
@@ -137,7 +137,7 @@ describe('BlackHackPricesGenerator', () => {
     setPageUrl(`${PAGE_URL}?${serialize({ settlement: 'rural', seed: 1 }, blackHackPrices)}`);
     render(<BlackHackPricesGenerator table={blackHackPrices} />);
 
-    fireEvent.click(screen.getByRole('tab', { name: 'Город' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Город' }));
 
     expect(currentUrlParam('s')).toBe('town');
     expect(currentUrlParam('r')).toBe(`${(888).toString(36)}.${blackHackPrices.version}`);

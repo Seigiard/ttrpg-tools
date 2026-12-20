@@ -5,7 +5,7 @@ import { ReferenceList } from '@/components/ReferenceList';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { GeneratorOptions } from '@/components/GeneratorOptions';
 import type { LocationTable } from '@/data/types';
 import { createLocationStore, type Roll } from '@/stores/location-store';
 
@@ -28,26 +28,15 @@ export function LocationGenerator<Biome extends string>({ table }: Props<Biome>)
     }
   }, [store]);
 
-  const handleBiomeChange = (next: string | number | null) => {
-    const selected = table.biomes.find((candidate) => candidate === next);
-
-    if (selected !== undefined) store.setBiome(selected);
-  };
-
   return (
     <div className="flex flex-col gap-8">
-      <div className="flex flex-col gap-3">
-        <span className="font-mono text-xs uppercase tracking-wider text-text-muted">Биом</span>
-        <Tabs value={biome} onValueChange={handleBiomeChange}>
-          <TabsList>
-            {table.biomes.map((b) => (
-              <TabsTrigger key={b} value={b}>
-                {table.biomeLabels[b]}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-        </Tabs>
-      </div>
+      <GeneratorOptions
+        label="Биом"
+        options={table.biomes}
+        labels={table.biomeLabels}
+        value={biome}
+        onChange={store.setBiome}
+      />
 
       <Button size="lg" onClick={store.rollAll} data-testid="roll-button">
         Бросить локацию
@@ -143,7 +132,7 @@ function ResultRow({
 }: ResultRowProps) {
   return (
     <div className="flex items-start justify-between gap-4" data-testid={testId}>
-      <div className="min-w-0 flex-1">
+      <div aria-live="polite" aria-atomic="true" className="min-w-0 flex-1">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <span className="font-mono text-xs uppercase tracking-wider text-text-muted">
             {label}
@@ -194,6 +183,7 @@ function ReferenceTables<Biome extends string>({
   return (
     <div className="intrinsic-grid gap-8">
       <ReferenceList
+        heading="h2"
         title={`Ориентир · ${table.biomeLabels[biome]}`}
         rows={table.landmarks[biome].rows}
         hitIndex={highlightLandmark}
@@ -203,6 +193,7 @@ function ReferenceTables<Biome extends string>({
         {(row) => row.ru}
       </ReferenceList>
       <ReferenceList
+        heading="h2"
         title="Деталь локации"
         rows={table.details.rows}
         hitIndex={highlightDetail}
