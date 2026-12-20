@@ -852,3 +852,34 @@ async function calibrationLineYs(artwork: Locator): Promise<[number, number]> {
 
   return [lines[0]!, lines[1]!];
 }
+
+test('large artwork is cropped to the opaque rectangle in a web worker', async ({ page }) => {
+  // #given
+  const png = await page.evaluate(() => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 1600;
+    canvas.height = 1200;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('Canvas 2D context is unavailable');
+    ctx.fillRect(100, 50, 1250, 850);
+    return canvas.toDataURL().split(',')[1];
+  });
+  const started = page.waitForEvent('worker', { timeout: 5000 });
+
+  // #when
+  await page.getByLabel('Добавить изображения', { exact: true }).setInputFiles({
+    name: 'large.png',
+    mimeType: 'image/png',
+    buffer: Buffer.from(png, 'base64'),
+  });
+  await started;
+  const image = page.getByRole('img', { name: 'Лицевая сторона' });
+
+  // #then
+  expect(
+    await inspectImage(image, [
+      [0, 0],
+      [1249, 849],
+    ]),
+  ).toEqual({ size: [1250, 850], alpha: [255, 255] });
+});

@@ -30,7 +30,7 @@ interface Part {
 interface Post {
   parts: Part[];
   text: string;
-  error: string;
+  error: { field: keyof Draft; message: string } | null;
   length: number;
 }
 
@@ -101,20 +101,34 @@ export function announcement(draft: Draft): Post {
   return { parts, text, error: validationError(draft, validSeats, length), length };
 }
 
-function validationError(draft: Draft, validSeats: boolean, length: number) {
-  if (!validSeats) return 'Укажите число игроков от 1 и занятые места от 0 до числа игроков.';
+function validationError(draft: Draft, validSeats: boolean, length: number): Post['error'] {
+  if (!draft.title.trim()) return { field: 'title', message: 'Введите название игры.' };
 
-  if (!draft.title.trim()) return 'Введите название игры.';
+  if (!draft.date) return { field: 'date', message: 'Выберите дату игры.' };
 
-  if (!draft.date) return 'Выберите дату игры.';
+  if (!draft.time) return { field: 'time', message: 'Укажите время игры.' };
 
-  if (!draft.time) return 'Укажите время игры.';
+  if (!validSeats) {
+    if (
+      !/^\d+$/.test(draft.players) ||
+      Number(draft.players) < 1 ||
+      !Number.isSafeInteger(Number(draft.players))
+    ) {
+      return { field: 'players', message: 'Укажите число игроков от 1.' };
+    }
 
-  if (!draft.languages.length) return 'Выберите язык игры.';
+    return { field: 'taken', message: 'Укажите занятые места от 0 до числа игроков.' };
+  }
 
-  if (length > 4096) return 'Сократите анонс до 4096 символов.';
+  if (!draft.languages.length) return { field: 'languages', message: 'Выберите язык игры.' };
 
-  return '';
+  if (length > 4096)
+    return {
+      field: draft.description.trim() ? 'description' : 'title',
+      message: 'Сократите анонс до 4096 символов.',
+    };
+
+  return null;
 }
 
 function formatDate(date: string) {

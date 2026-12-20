@@ -81,7 +81,7 @@
   --color-accent: var(--color-primary);
   --color-accent-foreground: var(--color-primary-foreground);
   --color-destructive: var(--color-danger);
-  --color-input: var(--color-border);
+  --color-input: oklch(0.61 0.018 75);
   --color-ring: var(--color-primary);
   --radius: var(--radius-lg);
 }
@@ -162,6 +162,12 @@ h3 {
 
   .content-grid--wide {
     --content: 72rem;
+  }
+
+  @media (width < 64rem) {
+    html:has(.announcement) {
+      scroll-padding-block-end: 9rem;
+    }
   }
 
   .tool-heading {

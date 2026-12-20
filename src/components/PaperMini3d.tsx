@@ -166,7 +166,8 @@ export function PaperMini3d({ baseStyle, mini, artwork, backArtwork }: PaperMini
         data-art={artwork ? 'artwork' : 'placeholder'}
         className="mini-3d-scene"
         style={{ gridColumn: '1 / -1', gridRow: 2 }}
-        aria-label="как собрать одну фигурку"
+        role="img"
+        aria-label="Сборка фигурки"
       >
         <div className="mini-3d-world" style={worldStyle(frame)}>
           <div className="mini-3d-shadow" style={shadowStyle(frame)} />

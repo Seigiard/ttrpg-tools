@@ -38,7 +38,7 @@ function SelectTrigger({
     <Button
       data-slot="select-trigger"
       className={cn(
-        'flex min-h-11 w-full items-center justify-between gap-2 rounded-lg border border-border bg-surface-elevated px-3 text-start text-text outline-hidden focus-visible:outline-2 focus-visible:outline-primary active:bg-muted disabled:cursor-not-allowed disabled:opacity-50',
+        'flex min-h-11 w-full items-center justify-between gap-2 rounded-lg border border-input bg-surface-elevated px-3 text-start text-text outline-hidden focus-visible:outline-2 focus-visible:outline-primary active:bg-muted disabled:cursor-not-allowed disabled:opacity-50',
         className,
       )}
       render={(buttonProps) => (

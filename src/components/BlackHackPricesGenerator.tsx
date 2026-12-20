@@ -2,7 +2,7 @@ import { useStore } from '@nanostores/react';
 import { useEffect, useMemo, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { GeneratorOptions } from '@/components/GeneratorOptions';
 import { parse, serialize, type PricesState } from '@/data/the-black-hack/prices-codec';
 import type { PriceCategory, PriceItem, PriceTable } from '@/data/types';
 import {
@@ -64,35 +64,33 @@ export function BlackHackPricesGenerator({ table }: Props) {
     }
   }, [initialized, settlement, seed, table]);
 
-  const handleSettlementChange = (next: string | number | null) => {
-    const selected = table.settlements.find((candidate) => candidate === next);
-
-    if (selected !== undefined) store.setSettlement(selected);
-  };
-
+  const [updates, setUpdates] = useState(0);
   const visibleCategories = table.settlementCategories[settlement];
 
   return (
     <div className="flex flex-col gap-8">
-      <div className="flex flex-col gap-3">
-        <span className="font-mono text-xs uppercase tracking-wider text-text-muted">
-          Тип поселения
-        </span>
-        <Tabs value={settlement} onValueChange={handleSettlementChange}>
-          <TabsList>
-            {table.settlements.map((s) => (
-              <TabsTrigger key={s} value={s}>
-                {table.settlementLabels[s]}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-        </Tabs>
-      </div>
+      <GeneratorOptions
+        label="Тип поселения"
+        options={table.settlements}
+        labels={table.settlementLabels}
+        value={settlement}
+        onChange={store.setSettlement}
+      />
 
-      <Button size="lg" onClick={store.rollAll} data-testid="roll-button">
+      <Button
+        size="lg"
+        onClick={() => {
+          store.rollAll();
+          setUpdates((count) => count + 1);
+        }}
+        data-testid="roll-button"
+      >
         Перебросить всё
       </Button>
 
+      <span className="sr-only" role="status">
+        {updates > 0 && `Цены обновлены. Бросок №${updates}.`}
+      </span>
       {table.categories.map((category, categoryIndex) =>
         visibleCategories.includes(category.key) ? (
           <CategorySection
@@ -125,11 +123,17 @@ function CategorySection({ category, rolls }: CategorySectionProps) {
 
   return (
     <section className="flex flex-col gap-3" data-testid={`category-${category.key}`}>
-      <h3 className="font-mono text-xs uppercase tracking-wider text-text-muted">
+      <h2 className="font-mono text-xs uppercase tracking-wider text-text-muted">
         {category.ru} · {formula} монет
-      </h3>
+      </h2>
       <div className="overflow-x-auto">
-        <table className="w-full border-collapse text-sm">
+        <table aria-label={category.ru} className="w-full border-collapse text-sm">
+          <thead className="sr-only">
+            <tr>
+              <th scope="col">Предмет</th>
+              <th scope="col">Цена в монетах</th>
+            </tr>
+          </thead>
           <tbody>
             {category.items.map((item, itemIndex) => (
               <PriceRow
@@ -155,12 +159,12 @@ interface PriceRowProps {
 function PriceRow({ category, item, faces }: PriceRowProps) {
   return (
     <tr className="border-be border-border last:border-0">
-      <td className="px-2 py-1.5 text-text">
+      <th scope="row" className="px-2 py-1.5 text-start font-normal text-text">
         {item.ru}
         {item.note ? (
           <span className="ms-2 font-mono text-xs text-text-muted">{item.note}</span>
         ) : null}
-      </td>
+      </th>
       <td className="px-2 py-1.5 text-end font-mono" data-testid="item-price">
         <Skeleton loading={faces === null}>
           {faces ? itemPrice(faces, category, item) : 0} мон.

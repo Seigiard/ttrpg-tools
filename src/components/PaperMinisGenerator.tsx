@@ -53,10 +53,10 @@ import { PaperMini3d } from './PaperMini3d';
 import { useArtworkUrl } from './use-artwork-url';
 
 const field =
-  'min-h-11 w-full rounded-lg border border-border bg-surface-elevated px-3 text-text focus-visible:outline-2 focus-visible:outline-primary';
+  'min-h-11 w-full rounded-lg border border-input bg-surface-elevated px-3 text-text focus-visible:outline-2 focus-visible:outline-primary';
 
 const rowField =
-  'inline-flex h-10 items-center rounded-md border border-border bg-surface text-sm text-text';
+  'inline-flex h-10 items-center rounded-md border border-input bg-surface text-sm text-text';
 
 const stepButton = 'h-full w-9 rounded-md text-base';
 
@@ -205,7 +205,7 @@ function ArtworkSlot({
     <div className="relative h-20 w-14 shrink-0 sm:h-26 sm:w-20">
       <Button
         variant="ghost"
-        className="size-full rounded-sm border-border bg-surface-elevated p-1.5 whitespace-normal hover:bg-surface-elevated focus-visible:ring-inset"
+        className="size-full rounded-sm border-input bg-surface-elevated p-1.5 whitespace-normal hover:bg-surface-elevated focus-visible:ring-inset"
         aria-label={label}
         onClick={() => input.current?.click()}
         onDragOver={(event) => {

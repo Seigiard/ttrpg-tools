@@ -1,6 +1,5 @@
 import { artworkMimeType } from './artwork-formats';
-import { findFigureBounds } from './figure-bounds';
-import { canvasToPngBytes } from './canvas';
+import { trim, type TrimRequest, type TrimResult } from './trim';
 import type { PreparedArtwork } from './types';
 
 type NormalizedArtwork = { artwork: PreparedArtwork; warning?: string };
@@ -44,56 +43,42 @@ async function trimArtwork(original: PreparedArtwork): Promise<NormalizedArtwork
     type: artworkMimeType(original.format),
   });
 
-  const bitmap = await createImageBitmap(blob, { imageOrientation: 'none' });
-  const canvas = document.createElement('canvas');
+  const request = { blob, width: original.width, height: original.height };
+  const result = await runTrim(request);
 
-  try {
-    canvas.width = original.width;
-    canvas.height = original.height;
-    const ctx = canvas.getContext('2d');
+  if (result === 'empty') return notFound;
 
-    if (!ctx) throw new Error('Could not get 2D canvas context');
-    ctx.drawImage(bitmap, 0, 0);
-    const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
-    const bounds = findFigureBounds(pixels.data, canvas.width, canvas.height);
+  return { artwork: result === 'unchanged' ? original : result };
+}
 
-    if (!bounds) return notFound;
+async function runTrim(request: TrimRequest): Promise<TrimResult> {
+  // Avoid starting a worker for small tokens. The queue bounds concurrent bitmap memory.
+  if (
+    request.width * request.height >= 1_000_000 &&
+    typeof Worker !== 'undefined' &&
+    typeof OffscreenCanvas !== 'undefined'
+  ) {
+    try {
+      const worker = new Worker(new URL('./trim.worker.ts', import.meta.url), { type: 'module' });
 
-    if (
-      bounds.x === 0 &&
-      bounds.y === 0 &&
-      bounds.width === original.width &&
-      bounds.height === original.height
-    ) {
-      return { artwork: original };
+      try {
+        return await new Promise<TrimResult>((resolve, reject) => {
+          worker.addEventListener('message', (event: MessageEvent<TrimResult | null>) => {
+            if (event.data === null) reject(new Error('Worker could not trim artwork'));
+            else resolve(event.data);
+          });
+
+          worker.addEventListener('error', reject);
+          worker.addEventListener('messageerror', reject);
+          worker.postMessage(request, []);
+        });
+      } finally {
+        worker.terminate();
+      }
+    } catch {
+      // Worker scripts can be blocked even when OffscreenCanvas is available.
     }
-
-    canvas.width = bounds.width;
-    canvas.height = bounds.height;
-    ctx.drawImage(
-      bitmap,
-      bounds.x,
-      bounds.y,
-      bounds.width,
-      bounds.height,
-      0,
-      0,
-      bounds.width,
-      bounds.height,
-    );
-
-    // PNG avoids another lossy compression pass for trimmed JPEGs. This can
-    // increase PDF size; disabling normalization restores the original bytes.
-    return {
-      artwork: {
-        bytes: await canvasToPngBytes(canvas),
-        format: 'png',
-        width: bounds.width,
-        height: bounds.height,
-      },
-    };
-  } finally {
-    bitmap.close();
-    canvas.width = canvas.height = 0;
   }
+
+  return trim(request, document.createElement('canvas'));
 }

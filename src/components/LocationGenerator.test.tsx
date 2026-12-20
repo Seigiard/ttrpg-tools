@@ -90,11 +90,11 @@ describe('LocationGenerator (presentation)', () => {
     expect(card.querySelector('[data-loading="true"]')).toBeNull();
   });
 
-  test('смена биома в Tabs обновляет UI до результата нового биома', () => {
+  test('смена биома обновляет UI до результата нового биома', () => {
     restoreCrypto = mockCrypto([0, 0, 11, 4]);
     render(<LocationGenerator table={mausritterLocations} />);
 
-    fireEvent.click(screen.getByRole('tab', { name: 'Лес' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Лес' }));
 
     expect(screen.getByTestId('result-landmark').textContent).toContain(
       mausritterLocations.landmarks.forest.rows[11].ru,

@@ -69,7 +69,7 @@ describe('WeatherGenerator (presentation)', () => {
     restoreCrypto = mockCrypto([0, 0]);
     render(<WeatherGenerator table={mausritterWeather} />);
 
-    fireEvent.click(screen.getByRole('tab', { name: 'Зима' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Зима' }));
 
     expect(screen.getByTestId('result-weather').textContent).toContain(
       mausritterWeather.rows[0].cells.winter.ru,
