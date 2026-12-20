@@ -1,0 +1,12 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import AnnouncementGenerator from '../components/AnnouncementGenerator';
+---
+
+<ToolLayout
+  wide
+  title="Анонс игры"
+  description="Заполните детали игры и скопируйте готовый пост в Telegram. Черновик сохраняется в этом браузере."
+>
+  <AnnouncementGenerator client:load />
+</ToolLayout>
