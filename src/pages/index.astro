@@ -77,8 +77,19 @@ import Layout from '../layouts/Layout.astro';
 
       <section class="catalog-section">
         <h2 class="text-2xl text-text">Подготовка</h2>
-        <div class="group">
-          <div>
+        <ul class="flex flex-col gap-7">
+          <li class="group">
+            <a
+              href="/announcement"
+              class="font-display text-3xl text-text underline decoration-border underline-offset-8 group-hover:text-primary group-hover:decoration-primary"
+            >
+              Анонс игры
+            </a>
+            <p class="mbs-2 text-sm leading-relaxed text-text-muted">
+              Подготовьте пост для Telegram с описанием игры и свободными местами.
+            </p>
+          </li>
+          <li class="group">
             <a
               href="/paper-minis"
               class="font-display text-3xl text-text underline decoration-border underline-offset-8 group-hover:text-primary group-hover:decoration-primary"
@@ -88,8 +99,8 @@ import Layout from '../layouts/Layout.astro';
             <p class="mbs-2 max-w-2xl text-sm leading-relaxed text-text-muted">
               Изображения в PDF для печати: размеры, оборот и складные основания.
             </p>
-          </div>
-        </div>
+          </li>
+        </ul>
       </section>
     </div>
   </main>
